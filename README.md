@@ -9,7 +9,7 @@ The MosoFin connector is included: install the plugin, sign in once, confirm a w
 ### Claude Code
 
 ```text
-/plugin marketplace add mosofin/mosofin-mcp-plugin
+/plugin marketplace add mosofin/mosofin-llm-plugin
 /plugin install mosofin@financehub
 ```
 
@@ -181,7 +181,7 @@ These resources are examples, not accounting conclusions. Confirm the workspace,
 
 ## Support
 
-- Plugin issues: [open an issue](https://github.com/MosoFin/mosofin-mcp-plugin/issues)
+- Plugin issues: [open an issue](https://github.com/MosoFin/mosofin-llm-plugin/issues)
 - Account, connection or data questions: support@mosofin.com
 
 ## For contributors
