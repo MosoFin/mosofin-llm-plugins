@@ -59,7 +59,7 @@ Give **only** the next step for the host you are in — not every host's list.
   terminal and follow its prompts there. Nothing from that flow belongs in
   this chat.
 - `plugin:mosofin:mosofin` is not in `/mcp`: the plugin isn't installed or
-  enabled here — `/plugin marketplace add mosofin/mosofin-mcp-plugin`,
+  enabled here — `/plugin marketplace add mosofin/mosofin-llm-plugin`,
   `/plugin install mosofin@financehub`, restart Claude Code.
 - Still failed right after signing in: some Claude Code versions hold a failed
   sign-in for about 15 minutes — Authenticate again in `/mcp`, or restart
