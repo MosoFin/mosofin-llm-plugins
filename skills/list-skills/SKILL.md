@@ -7,7 +7,6 @@ description: List the user's saved MosoFin skills in the confirmed workspace (ma
 
 Wraps the server's `get_skills` tool. Skills are private to the caller and
 scoped per workspace — a skill saved in workspace A is not listed in B.
-Full spec: `docs/mcp-tool-spec.md` §3.5.
 
 ## If MosoFin tools are missing
 

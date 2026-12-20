@@ -5,9 +5,9 @@ description: Sign in to MosoFin and continue the user's request. Use when MosoFi
 
 # Sign in to MosoFin
 
-MosoFin is a remote MCP server at `https://mcp.mosofin.com/mcp` using OAuth
-sign-in. Sign-in is handled entirely by the AI host you are in; the plugin
-has no part in it and ships no local helper. This
+MosoFin's data tools come from the MosoFin server this plugin declares.
+Sign-in happens in the browser and is run entirely by the AI host you are in;
+the plugin has no part in it and runs nothing on the user's computer. This
 skill's job is to keep the user's request, give the one sign-in step for this
 host, and continue when they say *done*.
 
@@ -32,8 +32,8 @@ origin rather than one exact prefix — any of these is MosoFin:
 | Where it came from | Typical id |
 |---|---|
 | This plugin in Claude Code | `mcp__plugin_mosofin_mosofin__list_workspaces` |
-| A MosoFin connector in Claude (claude.ai, Desktop, Cowork) | `mcp__MosoFin__list_workspaces` or similar |
-| ChatGPT / Codex app | `mosofin.list_workspaces` |
+| A MosoFin connector in Claude (Claude on the web, Desktop, Cowork) | `mcp__MosoFin__list_workspaces` or similar |
+| ChatGPT / Codex app | `list_workspaces` under the MosoFin app |
 
 If one exists, call `list_workspaces`. If it succeeds, the user is signed in:
 go to step 4. Do not start a sign-in "to be sure". If two MosoFin sources
@@ -49,46 +49,41 @@ Give **only** the next step for the host you are in — not every host's list.
 
 **Claude Code**
 
-- If the host offers its own MosoFin authentication tool (e.g. `authenticate`
-  on the `mosofin` server), call it once and show its URL as
-  **[Sign in to MosoFin](<returned URL>)**.
-- Otherwise: `/mcp` → **`plugin:mosofin:mosofin`** (shows *Needs
-  authentication*) → **Authenticate**. The browser opens; return here after.
-- Browser can't open (SSH, container): tell the user to run Claude Code's
-  own no-browser MCP sign-in for `plugin:mosofin:mosofin` from their
-  terminal and follow its prompts there. Nothing from that flow belongs in
-  this chat.
-- `plugin:mosofin:mosofin` is not in `/mcp`: the plugin isn't installed or
-  enabled here — `/plugin marketplace add mosofin/mosofin-mcp-plugin`,
-  `/plugin install mosofin@financehub`, restart Claude Code.
-- Still failed right after signing in: some Claude Code versions hold a failed
-  sign-in for about 15 minutes — Authenticate again in `/mcp`, or restart
-  Claude Code. Do not touch any local Claude Code files to work around it.
+- If the host offers its own MosoFin sign-in tool on the `mosofin` server,
+  call it once and show the link it returns as **Sign in to MosoFin**.
+- Otherwise: open Claude Code's MCP server list, choose
+  **plugin:mosofin:mosofin** (it shows *Needs authentication*), then
+  **Authenticate**. The browser opens; return here after.
+- Browser can't open (remote machine, container): tell the user to use
+  Claude Code's own no-browser sign-in for **plugin:mosofin:mosofin** and
+  follow its prompts there. Nothing from that flow belongs in this chat.
+- **plugin:mosofin:mosofin** is not in the server list: the MosoFin plugin is
+  not turned on here. Ask the user to turn it on, then restart Claude Code.
+- Still failing right after signing in: some Claude Code versions hold a
+  failed sign-in for about 15 minutes — Authenticate again from the server
+  list, or restart Claude Code. Do not touch any local Claude Code files to
+  work around it.
 
-**Claude Desktop, Cowork, claude.ai**
+**Claude Desktop, Cowork, Claude on the web**
 
-**Settings → Connectors** (or **+** in the prompt box → Connectors) →
-**MosoFin** → **Connect**. If MosoFin isn't listed, add a custom connector
-with URL `https://mcp.mosofin.com/mcp`, then Connect. Return to **this**
-conversation and make sure MosoFin is on for it. If sign-in lands on a
-`localhost` page the browser can't reach, the host's sign-in didn't
-complete — open the Connectors page and Connect again; don't retry the same
-link.
+Open the **Connectors** list (the **+** button in the prompt box →
+Connectors) → **MosoFin** → **Connect**. Return to **this** conversation and
+make sure MosoFin is on for it. If MosoFin isn't listed, the MosoFin plugin
+is not turned on for this account yet; ask the user to turn it on, then
+Connect. If sign-in ends on a local page the browser can't reach, the host's
+sign-in didn't complete — open Connectors and Connect again; don't retry the
+same link.
 
 **ChatGPT / Codex**
 
-1. ChatGPT web → **Settings → Apps & Connectors** (or chatgpt.com/plugins).
-2. Turn on **Developer mode** if adding a custom connector (Settings →
-   Security and login, or Apps → Advanced settings).
-3. Create **MosoFin** — URL `https://mcp.mosofin.com/mcp`, Authentication
-   **OAuth** — and complete sign-in.
-4. Start a **new** chat with the MosoFin app **on**, then ask again. (ChatGPT
-   can't add tools to an existing chat, so this is the one host where the
-   user restates the request — offer a ready-to-paste version of it.)
+Open ChatGPT's **Apps & Connectors** page, turn on **MosoFin** and complete
+the sign-in. Then start a **new** chat with the MosoFin app **on** and ask
+again. (ChatGPT can't add tools to an existing chat, so this is the one host
+where the user restates the request — offer a ready-to-paste version of it.)
 
 **Grok Build**
 
-Install `mosofin` from the xAI plugin marketplace and complete the sign-in it
+Turn on `mosofin` in Grok Build's plugin catalog and complete the sign-in it
 prompts for, then return here.
 
 ## 4. When the user comes back
@@ -100,8 +95,8 @@ When the user says *done*, *signed in*, *continue*, or similar:
    repeat their question.
 3. Still missing or unauthorized → say exactly what you see (e.g.
    "`plugin:mosofin:mosofin` still needs authentication") and give the one
-   next step. Allow **one** retry in total; then stop and point them to
-   support@mosofin.com with the status shown on screen. A "signed in"
+   next step. Allow **one** retry in total; then stop and ask them to
+   contact MosoFin support with the status shown on screen. A "signed in"
    browser page alone does not prove access.
 
 If the original request is no longer visible in this conversation, ask what
@@ -120,9 +115,9 @@ workspaces they can see, and suggest one useful first question.
 - Ask for, accept, or repeat anything from the sign-in flow in the chat.
   Sign-in happens only in the browser and the host. If a user pastes
   something from it, tell them not to and don't use it.
-- Build OAuth or login URLs yourself, call MosoFin's HTTP endpoints directly,
-  or write MCP configuration to work around a missing connection.
-- Loop through repeated sign-ins, reinstalls, or new chats.
+- Build sign-in links yourself, call MosoFin's server directly, or change the
+  host's server list to work around a missing connection.
+- Loop through repeated sign-ins or new chats.
 - Invent workspaces, companies, or figures while signed out, or answer from
   memory as if it were live data.
 - Treat a MosoFin sign-in as fixing a disconnected company file, or the

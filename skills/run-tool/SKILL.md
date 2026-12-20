@@ -6,7 +6,7 @@ description: Run one specific MosoFin catalog operation against a connected comp
 # Run a catalog operation
 
 Wraps the server's `invoke_datasource_api_tool` — the **only data-egress
-tool**. Full spec: `docs/mcp-tool-spec.md` §3.4. For open-ended questions
+tool**. For open-ended questions
 ("how did July look?"), prefer `/mosofin:query-workspace`.
 
 ## Steps
@@ -30,8 +30,8 @@ tool**. Full spec: `docs/mcp-tool-spec.md` §3.4. For open-ended questions
      "refresh/reconnect". Keep the requested operation and params and follow
      `/mosofin:connect` (`skills/connect/SKILL.md`), then run it once the
      user is signed in. No data until then.
-   - `pagination.has_more` → re-invoke with
-     `params.offset = pagination.next_offset`.
+   - `has_more` true in `pagination` → re-invoke with the `offset` param
+     set to its `next_offset`.
    - `approval_required` → ask the user, retry the **same** invoke with
      `approved=true`. Never pre-set it.
    - `entity_required` → ask which company from `entities[]`; retry.

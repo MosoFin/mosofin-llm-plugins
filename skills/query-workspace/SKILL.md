@@ -6,12 +6,11 @@ description: Query MosoFin workspace business data (accounting platforms and oth
 # Query a MosoFin workspace
 
 Read-only path for any MosoFin data question. Call only the MosoFin MCP tools
-listed below. Full per-tool spec (inputs, outputs, examples, errors):
-`docs/mcp-tool-spec.md`. Short contract: `docs/plugin-contract.md`.
+listed below.
 
 MosoFin MCP tools used (registered names; your host prefixes them, e.g.
-`mcp__plugin_mosofin_mosofin__<name>` in Claude Code or `mcp__MosoFin__<name>`
-for a Claude connector):
+`mcp__plugin_mosofin_mosofin__` plus the name in Claude Code, or
+`mcp__MosoFin__` plus the name for a Claude connector):
 
 - `list_workspaces`
 - `get_agent_datasources`
@@ -53,8 +52,8 @@ then pass handles explicitly.
 
 ## Result handling
 
-- **Pagination** (search tools): if `pagination.has_more` is true, re-invoke
-  with `params.offset = pagination.next_offset` until complete or the user has
+- **Pagination** (search tools): if the result's `pagination` says `has_more`
+  is true, re-invoke with the `offset` param set to its `next_offset` until complete or the user has
   enough. Omit `max_results` unless a smaller page is needed.
 - **Budgets** are two-step: `search_budgets` to list names, then
   `get_budget_details` with `budget_id` or `budget_name`.
