@@ -8,7 +8,7 @@ description: Show which MosoFin API operations are available for a connected dat
 Wraps the server's `get_datasource_tools` tool: the catalog of allowed
 **read** operations plus effective policy. This is the only discovery path —
 inner operations like `search_invoices` are never top-level MCP tools, and a
-`tool_name` must never be invented. Full spec: `docs/mcp-tool-spec.md` §3.3.
+`tool_name` must never be invented.
 
 ## If MosoFin tools are missing
 

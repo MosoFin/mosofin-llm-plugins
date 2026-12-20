@@ -6,13 +6,13 @@ description: List, confirm, or switch the MosoFin workspace for this conversatio
 # Workspaces — discover and confirm
 
 Wraps the server's `list_workspaces` tool: the mandatory first gate before any
-MosoFin data or skill tool. Full spec: `docs/mcp-tool-spec.md` §3.1.
+MosoFin data or skill tool.
 
 ## If MosoFin tools are missing
 
 If `list_workspaces` is not in this session's tool list, or a call returns
-`Unknown tool` (e.g. `mosofin.list_workspaces` or
-`codex_apps/mosofin.list_workspaces`): the MosoFin **connector is not
+`Unknown tool` (for example for the MosoFin app's `list_workspaces` in
+ChatGPT or Codex): the MosoFin **connector is not
 connected or not enabled for this chat**. That is not a data-source reconnect.
 
 - Do not invent workspaces or data.

@@ -6,7 +6,7 @@ description: Show which company files and data sources are connected to a MosoFi
 # Connection status
 
 Status-only path; fetches no accounting data. Same contract as
-`/mosofin:query-workspace`. Full spec: `docs/mcp-tool-spec.md`.
+`/mosofin:query-workspace`.
 
 ## If MosoFin tools are missing
 

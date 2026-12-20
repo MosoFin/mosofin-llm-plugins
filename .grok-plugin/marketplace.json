@@ -1,10 +1,8 @@
 {
   "name": "financehub",
-  "description": "FinanceHub marketplace by MosoFin: the mosofin plugin connecting AI assistants to workspace-scoped, read-only financial data.",
+  "description": "FinanceHub by MosoFin: the mosofin plugin connecting AI assistants to workspace-scoped, read-only financial data.",
   "owner": {
-    "name": "MosoFin",
-    "url": "https://mosofin.com",
-    "email": "support@mosofin.com"
+    "name": "MosoFin"
   },
   "plugins": [
     {
@@ -12,12 +10,10 @@
       "source": "./",
       "description": "Connect your AI assistant to MosoFin: authenticated, workspace-scoped, read-only financial data across connected SaaS platforms.",
       "category": "finance",
-      "version": "0.6.3",
+      "version": "0.6.4",
       "author": {
-        "name": "MosoFin",
-        "email": "support@mosofin.com"
+        "name": "MosoFin"
       },
-      "homepage": "https://mosofin.com",
       "license": "MIT",
       "keywords": [
         "mosofin",
@@ -26,12 +22,6 @@
         "automation",
         "productivity",
         "finance"
-      ],
-      "domains": [
-        "mosofin.com",
-        "app.mosofin.com",
-        "mcp.mosofin.com",
-        "docs.mosofin.com"
       ]
     }
   ]

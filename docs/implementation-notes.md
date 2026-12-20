@@ -75,10 +75,8 @@ grant new data access or authorize write actions.
 ## Public reference assets
 
 - [Prompt library](./financial-review-prompt-library.md)
-- [MCP tool specification](./mcp-tool-spec.md)
-- [Plugin contract](./plugin-contract.md)
-- [Multi-client month-end review checklist](https://www.mosofin.com/multi-client-quickbooks-month-end-review-checklist)
-- [Financial review workflow directory](https://www.mosofin.com/workflows)
+- The multi-client month-end review checklist and the financial review
+  workflow directory, both on MosoFin's website
 
 Examples in this repository must use synthetic data. Do not commit customer
 records, sign-in details, exported financial reports, or screenshots

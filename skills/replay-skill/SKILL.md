@@ -6,8 +6,7 @@ description: Fetch and replay one of the user's saved MosoFin skills after they 
 # Replay a saved skill
 
 Wraps the server's `get_my_skill` tool (consent is server-enforced) plus
-recipe execution via `invoke_datasource_api_tool`. Full spec:
-`docs/mcp-tool-spec.md` §3.6.
+recipe execution via `invoke_datasource_api_tool`.
 
 ## If MosoFin tools are missing
 

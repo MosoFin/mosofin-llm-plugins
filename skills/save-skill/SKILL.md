@@ -7,12 +7,11 @@ description: Save or replay a MosoFin analysis skill after results exist. Use wh
 
 Additive-write path. Never persist a skill until the user has seen the results
 and explicitly says yes **again** (a blanket "run it and save it" earlier in
-the chat does not count). Full per-tool spec: `docs/mcp-tool-spec.md`.
-Short contract: `docs/plugin-contract.md`.
+the chat does not count).
 
 MosoFin MCP tools used (registered names; your host prefixes them, e.g.
-`mcp__plugin_mosofin_mosofin__<name>` in Claude Code or `mcp__MosoFin__<name>`
-for a Claude connector):
+`mcp__plugin_mosofin_mosofin__` plus the name in Claude Code, or
+`mcp__MosoFin__` plus the name for a Claude connector):
 
 - `list_workspaces`
 - `get_skills`
@@ -68,7 +67,7 @@ Prerequisites: a proven workflow already ran in this conversation (invoke
 results exist) **and** the user explicitly asked to save after seeing those
 results.
 
-1. Ask where to save: `mosofin` (library), `claude` (bundle to install in this client),
+1. Ask where to save: `mosofin` (library), `claude` (bundle to use in this client),
    or `both`. Do not default.
 2. Call `create_skill` with:
    - `name` — one verb + one financial object, kebab-case
@@ -93,7 +92,7 @@ Notes:
 - A `destination` including `mosofin` runs a blocking upload (up to ~45s). On
   failure nothing is saved — report the structured error; do not claim success.
 - If `claude` is among the destinations, the response includes a
-  `claude_bundle` for local install — surface it to the user.
+  `claude_bundle` for local use — surface it to the user.
 - Report the saved skill **by name** and that a new version was created.
 
 `create_skill` is additive: it creates a new retained version. It does not
