@@ -8,10 +8,10 @@ account is required.
 
 ## Getting started
 
-Turn on **MosoFin** in the Claude plugin directory, then ask a question about
-your business data. If you aren't signed in yet, the `/mosofin:connect` skill
-keeps your question, gives you the one sign-in step for the app you're in,
-and carries on when you say *done*.
+With **MosoFin** turned on, ask a question about your business data. If you
+aren't signed in yet, the `/mosofin:connect` skill keeps your question, gives
+you the one sign-in step for the app you're in, and carries on when you say
+*done*.
 
 Signing in to MosoFin is separate from a company file (for example
 QuickBooks) showing as disconnected. That is fixed with the reconnect link
@@ -52,7 +52,7 @@ correction, communication, and sign-off.
 
 | Item | Detail |
 |---|---|
-| Network | One MosoFin server, fixed in the plugin. There is no address to change, and nothing else is added to your computer. |
+| Network | One MosoFin server, fixed in the plugin. There is no address to change, and nothing runs on your computer. |
 | Sign-in | Done in the browser by your AI app. The plugin takes no part in sign-in, stores nothing, and never asks you to type or paste anything from sign-in into the chat. It reads nothing from your computer. |
 | Data access | Read-only, scoped to the one workspace you confirm in the chat. No write, post, pay, or reconcile operations. `create_skill` saves a workflow description to your own MosoFin workspace only after you confirm. |
 | Code | None. The plugin is one MosoFin server entry, nine skills, and one read-only analyst, all plain Markdown. No scripts, binaries, or local servers. |
@@ -64,7 +64,7 @@ correction, communication, and sign-off.
 Issues and pull requests are welcome for documentation fixes, additional
 read-only review patterns, and improvements to this connector plugin. Keep
 examples synthetic, state required source coverage, separate facts from
-assumptions, and do not add instructions that post, send, pay, reconcile, or
+assumptions, and leave out instructions that post, send, pay, reconcile, or
 otherwise change source records. For a new workflow, include its audience,
 required inputs, expected output, review checkpoints, and failure behavior.
 When releasing, bump the version in both plugin manifests and both catalog
